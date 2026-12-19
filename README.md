@@ -1,4 +1,4 @@
-How many Americans apply to start a business each month, nationally and by state, since 2004. Applications have run at about 450,000 a month since 2021 (522,000 in 2026), against under 300,000 before the pandemic; 2026 set a record of 5.8 million by November. From the US Census Bureau's Business Formation Statistics, updated monthly.
+Americans have filed about 450,000 applications to start a business every month since 2021 (522,000 a month in 2026), against under 300,000 before the pandemic; 2026 set a record of 5.8 million by November. Monthly business applications, nationally and by state, since 2004, from the Census Bureau's Business Formation Statistics. From the US Census Bureau's Business Formation Statistics, updated monthly.
 
 ## What stands out
 

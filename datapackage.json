@@ -1,0 +1,224 @@
+{
+  "name": "us-business-applications",
+  "title": "US new business applications",
+  "description": "How many Americans apply to start a business each month, nationally and by state, since 2004. Applications have run at about 450,000 a month since 2021 (522,000 in 2026), against under 300,000 before the pandemic; 2026 set a record of 5.8 million by November.",
+  "keywords": [
+    "business applications",
+    "new business formation",
+    "business formation statistics",
+    "startups by state",
+    "entrepreneurship us",
+    "ein applications"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: a work of the US Census Bureau.",
+      "path": "https://www.usa.gov/government-works"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Census Bureau, Business Formation Statistics, monthly (bfs_monthly.csv)",
+      "path": "https://www.census.gov/econ/bfs/csv/bfs_monthly.csv"
+    },
+    {
+      "title": "US Census Bureau, Business Formation Statistics",
+      "path": "https://www.census.gov/econ/bfs/index.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 75,
+    "gate": {
+      "resources": {
+        "us": {
+          "minRows": 260,
+          "key": "month"
+        },
+        "states": {
+          "minRows": 13000,
+          "key": [
+            "state",
+            "month"
+          ]
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/us-business-applications.csv",
+      "name": "us",
+      "title": "US business applications per month since July 2004",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month."
+          },
+          {
+            "name": "business_applications",
+            "type": "integer",
+            "description": "Applications for an Employer Identification Number (EIN) that signal a new business, seasonally adjusted."
+          },
+          {
+            "name": "business_applications_nsa",
+            "type": "integer",
+            "description": "The same, not seasonally adjusted (sums to annual totals)."
+          },
+          {
+            "name": "high_propensity_applications",
+            "type": "integer",
+            "description": "Applications with a high likelihood of becoming businesses with payroll, seasonally adjusted."
+          },
+          {
+            "name": "applications_with_planned_wages",
+            "type": "integer",
+            "description": "Applications that state a first date of paying wages, seasonally adjusted."
+          },
+          {
+            "name": "corporation_applications",
+            "type": "integer",
+            "description": "Applications from corporations or personal service corporations, seasonally adjusted."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/state-business-applications.csv",
+      "name": "states",
+      "title": "Business applications per month by state since July 2004",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "state",
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State (two-letter code; DC included)."
+          },
+          {
+            "name": "business_applications",
+            "type": "integer",
+            "description": "Business applications, seasonally adjusted."
+          },
+          {
+            "name": "business_applications_nsa",
+            "type": "integer",
+            "description": "Business applications, not seasonally adjusted (sums to annual totals)."
+          },
+          {
+            "name": "high_propensity_applications",
+            "type": "integer",
+            "description": "High-propensity business applications, seasonally adjusted."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "monthly",
+      "title": "US business applications have run at about 450,000 a month since 2021, up from under 300,000",
+      "description": "Applications to start a business (EIN applications), seasonally adjusted, per month, July 2004 to November 2026, with applications likely to become employers below. Census Bureau Business Formation Statistics.",
+      "resources": [
+        "us"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "fold": [
+              "business_applications",
+              "high_propensity_applications"
+            ],
+            "as": [
+              "series",
+              "v"
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.v) / 1000",
+            "as": "k"
+          },
+          {
+            "calculate": "datum.series === 'business_applications' ? 'All applications' : 'Likely to become employers'",
+            "as": "label"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 1.8
+        },
+        "encoding": {
+          "x": {
+            "field": "month",
+            "type": "temporal",
+            "title": null,
+            "axis": {
+              "format": "%Y"
+            }
+          },
+          "y": {
+            "field": "k",
+            "type": "quantitative",
+            "title": "Applications per month (thousands)"
+          },
+          "color": {
+            "field": "label",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "All applications",
+                "Likely to become employers"
+              ],
+              "range": [
+                "#111827",
+                "#9ca3af"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "month",
+              "title": "Month"
+            },
+            {
+              "field": "label",
+              "title": "Series"
+            },
+            {
+              "field": "k",
+              "title": "Thousands",
+              "format": ",.0f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -141,7 +141,7 @@
     {
       "name": "monthly",
       "title": "US business applications have run at about 450,000 a month since 2021, up from under 300,000",
-      "description": "Applications to start a business (EIN applications), seasonally adjusted, per month, July 2004 to November 2026, with applications likely to become employers below. Census Bureau Business Formation Statistics.",
+      "description": "Applications to start a business (EIN applications), seasonally adjusted, per month since July 2004, with applications likely to become employers below. Census Bureau Business Formation Statistics.",
       "resources": [
         "us"
       ],
